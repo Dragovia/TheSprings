@@ -1,0 +1,9 @@
+services:
+  - type: static_site
+    name: country-club-gym-employee-portal
+    buildCommand: ''
+    publishPath: .
+    headers:
+      - path: /
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate

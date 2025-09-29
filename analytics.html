@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Analytics - Country Club Gym</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .nav-menu a.active {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .search-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #2c5aa0;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2c5aa0;
+            background: white;
+            color: #2c5aa0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #2c5aa0;
+            color: white;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #2c5aa0;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .membership-gold {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .membership-silver {
+            color: #c0c0c0;
+            font-weight: bold;
+        }
+        
+        .age-elderly {
+            color: #2c5aa0;
+            font-weight: bold;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .chart-title {
+            color: #2c5aa0;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(45deg, #f0f8ff, #e3f2fd);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+            border: 2px dashed #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 0.8rem;
+            }
+            
+            .filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🏊‍♀️ Employee Portal</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="scheduling.html">Scheduling</a></li>
+                    <li><a href="blog.html">Content</a></li>
+                    <li><a href="analytics.html" class="active">Analytics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>📊 Member Analytics & Database</h1>
+        <p>View member information, track attendance, and analyze trends to optimize our gym operations.</p>
+    </section>
+
+    <div class="container">
+        <!-- Dashboard Stats -->
+        <div class="dashboard">
+            <div class="card">
+                <div class="stat">20</div>
+                <div class="label">Total Members</div>
+            </div>
+            <div class="card">
+                <div class="stat">18</div>
+                <div class="label">Active This Week</div>
+            </div>
+            <div class="card">
+                <div class="stat">12</div>
+                <div class="label">Gold Members</div>
+            </div>
+            <div class="card">
+                <div class="stat">72</div>
+                <div class="label">Average Age</div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="chart-container">
+            <h2 class="chart-title">📈 Member Attendance Trends</h2>
+            <div class="chart-placeholder">
+                📊 Interactive Chart: Member attendance over time<br>
+                <small>In a real application, this would show attendance patterns, peak hours, and trends</small>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2 class="chart-title">🎯 Class Popularity Analysis</h2>
+            <div class="chart-placeholder">
+                📊 Interactive Chart: Most popular classes<br>
+                <small>Shows which classes have the highest attendance and member satisfaction</small>
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="search-container">
+            <h3>Search & Filter Members</h3>
+            <input type="text" id="searchInput" class="search-box" placeholder="Search by name, ID, or membership type...">
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Members</button>
+                <button class="filter-btn" data-filter="gold">Gold Members</button>
+                <button class="filter-btn" data-filter="silver">Silver Members</button>
+                <button class="filter-btn" data-filter="active">Active Only</button>
+                <button class="filter-btn" data-filter="yoga">Yoga Enthusiasts</button>
+            </div>
+        </div>
+
+        <!-- Member Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Phone</th>
+                        <th>Membership</th>
+                        <th>Last Visit</th>
+                        <th>Preferred Class</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTableBody">
+                    <tr>
+                        <td>M001</td>
+                        <td>Eleanor Johnson</td>
+                        <td class="age-elderly">72</td>
+                        <td>555-0101</td>
+                        <td class="membership-gold">Gold</td>
+                        <td>2024-12-15</td>
+                        <td>Yoga</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M002</td>
+                        <td>Robert Smith</td>
+                        <td class="age-elderly">68</td>
+                        <td>555-0102</td>
+                        <td class="membership-silver">Silver</td>
+                        <td>2024-12-14</td>
+                        <td>Swimming</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M003</td>
+                        <td>Margaret Williams</td>
+                        <td class="age-elderly">75</td>
+                        <td>555-0103</td>
+                        <td class="membership-gold">Gold</td>
+                        <td>2024-12-13</td>
+                        <td>Chair Yoga</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M004</td>
+                        <td>James Brown</td>
+                        <td class="age-elderly">70</td>
+                        <td>555-0104</td>
+                        <td class="membership-silver">Silver</td>
+                        <td>2024-12-12</td>
+                        <td>Weight Training</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M005</td>
+                        <td>Dorothy Davis</td>
+                        <td class="age-elderly">73</td>
+                        <td>555-0105</td>
+                        <td class="membership-gold">Gold</td>
+                        <td>2024-12-11</td>
+                        <td>Water Aerobics</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M006</td>
+                        <td>William Miller</td>
+                        <td class="age-elderly">69</td>
+                        <td>555-0106</td>
+                        <td class="membership-silver">Silver</td>
+                        <td>2024-12-10</td>
+                        <td>Stretching</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M007</td>
+                        <td>Barbara Wilson</td>
+                        <td class="age-elderly">76</td>
+                        <td>555-0107</td>
+                        <td class="membership-gold">Gold</td>
+                        <td>2024-12-09</td>
+                        <td>Tai Chi</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M008</td>
+                        <td>Richard Moore</td>
+                        <td class="age-elderly">71</td>
+                        <td>555-0108</td>
+                        <td class="membership-silver">Silver</td>
+                        <td>2024-12-08</td>
+                        <td>Swimming</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M009</td>
+                        <td>Patricia Taylor</td>
+                        <td class="age-elderly">74</td>
+                        <td>555-0109</td>
+                        <td class="membership-gold">Gold</td>
+                        <td>2024-12-07</td>
+                        <td>Yoga</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>M010</td>
+                        <td>Joseph Anderson</td>
+                        <td class="age-elderly">67</td>
+                        <td>555-0110</td>
+                        <td class="membership-silver">Silver</td>
+                        <td>2024-12-06</td>
+                        <td>Weight Training</td>
+                        <td><span class="status-active">Active</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Sample member data
+        const memberData = [
+            {id: "M001", name: "Eleanor Johnson", age: 72, phone: "555-0101", membership: "Gold", lastVisit: "2024-12-15", preferredClass: "Yoga", status: "Active"},
+            {id: "M002", name: "Robert Smith", age: 68, phone: "555-0102", membership: "Silver", lastVisit: "2024-12-14", preferredClass: "Swimming", status: "Active"},
+            {id: "M003", name: "Margaret Williams", age: 75, phone: "555-0103", membership: "Gold", lastVisit: "2024-12-13", preferredClass: "Chair Yoga", status: "Active"},
+            {id: "M004", name: "James Brown", age: 70, phone: "555-0104", membership: "Silver", lastVisit: "2024-12-12", preferredClass: "Weight Training", status: "Active"},
+            {id: "M005", name: "Dorothy Davis", age: 73, phone: "555-0105", membership: "Gold", lastVisit: "2024-12-11", preferredClass: "Water Aerobics", status: "Active"},
+            {id: "M006", name: "William Miller", age: 69, phone: "555-0106", membership: "Silver", lastVisit: "2024-12-10", preferredClass: "Stretching", status: "Active"},
+            {id: "M007", name: "Barbara Wilson", age: 76, phone: "555-0107", membership: "Gold", lastVisit: "2024-12-09", preferredClass: "Tai Chi", status: "Active"},
+            {id: "M008", name: "Richard Moore", age: 71, phone: "555-0108", membership: "Silver", lastVisit: "2024-12-08", preferredClass: "Swimming", status: "Active"},
+            {id: "M009", name: "Patricia Taylor", age: 74, phone: "555-0109", membership: "Gold", lastVisit: "2024-12-07", preferredClass: "Yoga", status: "Active"},
+            {id: "M010", name: "Joseph Anderson", age: 67, phone: "555-0110", membership: "Silver", lastVisit: "2024-12-06", preferredClass: "Weight Training", status: "Active"}
+        ];
+
+        let filteredData = [...memberData];
+
+        // Display members in table
+        function displayMembers(data) {
+            const tbody = document.getElementById('memberTableBody');
+            tbody.innerHTML = '';
+            
+            data.forEach(member => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${member.id}</td>
+                    <td>${member.name}</td>
+                    <td class="age-elderly">${member.age}</td>
+                    <td>${member.phone}</td>
+                    <td class="membership-${member.membership.toLowerCase()}">${member.membership}</td>
+                    <td>${member.lastVisit}</td>
+                    <td>${member.preferredClass}</td>
+                    <td><span class="status-active">${member.status}</span></td>
+                `;
+            });
+        }
+
+        // Search functionality
+        function searchMembers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            filteredData = memberData.filter(member => 
+                member.name.toLowerCase().includes(searchTerm) ||
+                member.id.toLowerCase().includes(searchTerm) ||
+                member.membership.toLowerCase().includes(searchTerm) ||
+                member.preferredClass.toLowerCase().includes(searchTerm)
+            );
+            displayMembers(filteredData);
+        }
+
+        // Filter functionality
+        function filterMembers(filter) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-filter="${filter}"]`).classList.add('active');
+            
+            let filtered = [...memberData];
+            
+            switch(filter) {
+                case 'gold':
+                    filtered = filtered.filter(m => m.membership === 'Gold');
+                    break;
+                case 'silver':
+                    filtered = filtered.filter(m => m.membership === 'Silver');
+                    break;
+                case 'active':
+                    filtered = filtered.filter(m => m.status === 'Active');
+                    break;
+                case 'yoga':
+                    filtered = filtered.filter(m => 
+                        m.preferredClass.toLowerCase().includes('yoga')
+                    );
+                    break;
+                case 'all':
+                default:
+                    filtered = [...memberData];
+            }
+            
+            filteredData = filtered;
+            displayMembers(filteredData);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', searchMembers);
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterMembers(e.target.dataset.filter);
+            });
+        });
+
+        // Initialize
+        displayMembers(memberData);
+    </script>
+</body>
+</html>

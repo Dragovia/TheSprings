@@ -1,0 +1,22 @@
+Member ID,First Name,Last Name,Age,Phone,Email,Membership Type,Join Date,Last Visit,Preferred Classes,Medical Conditions,Emergency Contact,Notes,Attendance Rate,Monthly Fee,Status
+M001,Eleanor,Johnson,72,555-0101,eleanor.j@email.com,Gold,2024-01-15,2024-12-15,Yoga,High Blood Pressure,Robert Johnson (Son),Prefers morning classes,95%,$89,Active
+M002,Robert,Smith,68,555-0102,robert.smith@email.com,Silver,2024-02-20,2024-12-14,Swimming,None,Marie Smith (Wife),Loves water aerobics,88%,$69,Active
+M003,Margaret,Williams,75,555-0103,margaret.w@email.com,Gold,2024-01-10,2024-12-13,Chair Yoga,Arthritis,David Williams (Son),Needs assistance with some movements,92%,$89,Active
+M004,James,Brown,70,555-0104,james.brown@email.com,Silver,2024-03-05,2024-12-12,Weight Training,Diabetes,Carol Brown (Daughter),Monitors blood sugar,78%,$69,Active
+M005,Dorothy,Davis,73,555-0105,dorothy.d@email.com,Gold,2024-02-01,2024-12-11,Water Aerobics,Heart Condition,Michael Davis (Son),Cardiac clearance required,85%,$89,Active
+M006,William,Miller,69,555-0106,william.m@email.com,Silver,2024-03-15,2024-12-10,Stretching,Back Pain,Elizabeth Miller (Wife),Uses back support,82%,$69,Active
+M007,Barbara,Wilson,76,555-0107,barbara.w@email.com,Gold,2024-01-25,2024-12-09,Tai Chi,None,John Wilson (Husband),Very active member,96%,$89,Active
+M008,Richard,Moore,71,555-0108,richard.m@email.com,Silver,2024-02-28,2024-12-08,Swimming,High Cholesterol,Patricia Moore (Wife),Dietary restrictions,79%,$69,Active
+M009,Patricia,Taylor,74,555-0109,patricia.t@email.com,Gold,2024-03-01,2024-12-07,Yoga,Anxiety,Robert Taylor (Son),Prefers small classes,91%,$89,Active
+M010,Joseph,Anderson,67,555-0110,joseph.a@email.com,Silver,2024-03-20,2024-12-06,Weight Training,None,Linda Anderson (Wife),New member,65%,$69,Active
+M011,Helen,Thomas,78,555-0111,helen.t@email.com,Gold,2024-01-05,2024-12-05,Chair Yoga,Multiple Sclerosis,Mark Thomas (Son),Wheelchair accessible needed,87%,$89,Active
+M012,Charles,Jackson,72,555-0112,charles.j@email.com,Silver,2024-02-10,2024-12-04,Swimming,None,Susan Jackson (Wife),Regular swimmer,93%,$69,Active
+M013,Betty,White,75,555-0113,betty.white@email.com,Gold,2024-01-30,2024-12-03,Water Aerobics,Arthritis,James White (Son),Joint-friendly exercises,89%,$89,Active
+M014,Frank,Harris,70,555-0114,frank.h@email.com,Silver,2024-03-10,2024-12-02,Stretching,Back Surgery,Carol Harris (Wife),Post-surgery recovery,76%,$69,Active
+M015,Ruth,Martin,77,555-0115,ruth.m@email.com,Gold,2024-02-15,2024-12-01,Tai Chi,Heart Condition,Paul Martin (Son),Gentle movements only,94%,$89,Active
+M016,Harold,Thompson,69,555-0116,harold.t@email.com,Silver,2024-03-25,2024-11-30,Weight Training,Diabetes,Nancy Thompson (Wife),Insulin dependent,81%,$69,Active
+M017,Shirley,Garcia,73,555-0117,shirley.g@email.com,Gold,2024-01-20,2024-11-29,Yoga,High Blood Pressure,David Garcia (Son),Medication management,88%,$89,Active
+M018,Donald,Martinez,71,555-0118,donald.m@email.com,Silver,2024-02-25,2024-11-28,Swimming,None,Betty Martinez (Wife),Water safety certified,85%,$69,Active
+M019,Carol,Robinson,76,555-0119,carol.r@email.com,Gold,2024-03-05,2024-11-27,Chair Yoga,Arthritis,Michael Robinson (Son),Assistive devices,90%,$89,Active
+M020,Paul,Clark,68,555-0120,paul.c@email.com,Silver,2024-01-12,2024-11-26,Water Aerobics,Heart Condition,Patricia Clark (Wife),Cardiac monitoring,83%,$69,Active
+

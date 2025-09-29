@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Scheduling - Country Club Gym</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .nav-menu a.active {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+        }
+        
+        .scheduler-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .widget {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .widget h3 {
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+        }
+        
+        .employee-list {
+            list-style: none;
+        }
+        
+        .employee-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .employee-item:hover {
+            background: #e9ecef;
+            border-left-color: #2c5aa0;
+        }
+        
+        .employee-item.active {
+            background: #e3f2fd;
+            border-left-color: #2c5aa0;
+        }
+        
+        .employee-name {
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 0.3rem;
+        }
+        
+        .employee-role {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .employee-status {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        .status-available {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-busy {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-off {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .schedule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .schedule-title {
+            font-size: 1.8rem;
+            color: #2c5aa0;
+        }
+        
+        .date-navigation {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #1e3d72;
+        }
+        
+        .current-date {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 80px repeat(7, 1fr);
+            gap: 1px;
+            background: #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .time-slot {
+            background: #f8f9fa;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            font-weight: bold;
+            color: #666;
+            border-right: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+        
+        .day-header {
+            background: #2c5aa0;
+            color: white;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .schedule-cell {
+            background: white;
+            padding: 0.5rem;
+            min-height: 50px;
+            border-right: 1px solid #ddd;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .schedule-cell:hover {
+            background: #f0f8ff;
+        }
+        
+        .schedule-cell.has-shift {
+            background: #e3f2fd;
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        .shift-info {
+            font-size: 0.8rem;
+            color: #2c5aa0;
+            font-weight: bold;
+        }
+        
+        .shift-time {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+        
+        .btn {
+            background: #2c5aa0;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            margin: 0.2rem;
+        }
+        
+        .btn:hover {
+            background: #1e3d72;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .scheduler-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-grid {
+                font-size: 0.8rem;
+            }
+            
+            .schedule-cell {
+                min-height: 40px;
+                padding: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🏊‍♀️ Employee Portal</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="scheduling.html" class="active">Scheduling</a></li>
+                    <li><a href="blog.html">Content</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>👨‍💼 Employee Scheduling</h1>
+        <p>Manage staff schedules, track availability, and ensure optimal coverage for all gym activities.</p>
+    </section>
+
+    <div class="container">
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Total Staff</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">On Duty Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Available Now</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Coverage Rate</div>
+            </div>
+        </div>
+
+        <div class="scheduler-layout">
+            <div class="sidebar">
+                <!-- Employee List -->
+                <div class="widget">
+                    <h3>👥 Staff Members</h3>
+                    <ul class="employee-list">
+                        <li class="employee-item active">
+                            <div class="employee-name">Sarah Johnson</div>
+                            <div class="employee-role">Senior Yoga Instructor</div>
+                            <span class="employee-status status-available">Available</span>
+                        </li>
+                        <li class="employee-item">
+                            <div class="employee-name">Mike Davis</div>
+                            <div class="employee-role">Water Aerobics Instructor</div>
+                            <span class="employee-status status-busy">In Class</span>
+                        </li>
+                        <li class="employee-item">
+                            <div class="employee-name">Lisa Chen</div>
+                            <div class="employee-role">Chair Yoga Specialist</div>
+                            <span class="employee-status status-available">Available</span>
+                        </li>
+                        <li class="employee-item">
+                            <div class="employee-name">Tom Wilson</div>
+                            <div class="employee-role">Personal Trainer</div>
+                            <span class="employee-status status-busy">Training</span>
+                        </li>
+                        <li class="employee-item">
+                            <div class="employee-name">Anna Smith</div>
+                            <div class="employee-role">Stretching Instructor</div>
+                            <span class="employee-status status-available">Available</span>
+                        </li>
+                        <li class="employee-item">
+                            <div class="employee-name">Coach Brown</div>
+                            <div class="employee-role">Swimming Instructor</div>
+                            <span class="employee-status status-busy">In Pool</span>
+                        </li>
+                        <li class="employee-item">
+                            <div class="employee-name">Master Lee</div>
+                            <div class="employee-role">Tai Chi Master</div>
+                            <span class="employee-status status-off">Off Today</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="widget">
+                    <h3>⚡ Quick Actions</h3>
+                    <button class="btn" onclick="addShift()">+ Add Shift</button>
+                    <button class="btn btn-secondary" onclick="exportSchedule()">📊 Export</button>
+                    <button class="btn btn-secondary" onclick="sendReminders()">📧 Reminders</button>
+                </div>
+
+                <!-- This Week's Summary -->
+                <div class="widget">
+                    <h3>📅 This Week</h3>
+                    <div style="font-size: 0.9rem; color: #666;">
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong>Monday:</strong> 8 staff scheduled
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong>Tuesday:</strong> 7 staff scheduled
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong>Wednesday:</strong> 9 staff scheduled
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong>Thursday:</strong> 8 staff scheduled
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong>Friday:</strong> 6 staff scheduled
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong>Weekend:</strong> 4 staff scheduled
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="schedule-header">
+                    <h2 class="schedule-title">Weekly Schedule</h2>
+                    <div class="date-navigation">
+                        <button class="nav-btn" onclick="previousWeek()">← Previous</button>
+                        <div class="current-date">December 16-22, 2024</div>
+                        <button class="nav-btn" onclick="nextWeek()">Next →</button>
+                    </div>
+                </div>
+
+                <div class="schedule-grid">
+                    <!-- Time column -->
+                    <div class="time-slot"></div>
+                    <div class="time-slot">6 AM</div>
+                    <div class="time-slot">7 AM</div>
+                    <div class="time-slot">8 AM</div>
+                    <div class="time-slot">9 AM</div>
+                    <div class="time-slot">10 AM</div>
+                    <div class="time-slot">11 AM</div>
+                    <div class="time-slot">12 PM</div>
+                    <div class="time-slot">1 PM</div>
+                    <div class="time-slot">2 PM</div>
+                    <div class="time-slot">3 PM</div>
+                    <div class="time-slot">4 PM</div>
+                    <div class="time-slot">5 PM</div>
+                    <div class="time-slot">6 PM</div>
+                    <div class="time-slot">7 PM</div>
+                    <div class="time-slot">8 PM</div>
+
+                    <!-- Day headers -->
+                    <div class="day-header">Mon</div>
+                    <div class="day-header">Tue</div>
+                    <div class="day-header">Wed</div>
+                    <div class="day-header">Thu</div>
+                    <div class="day-header">Fri</div>
+                    <div class="day-header">Sat</div>
+                    <div class="day-header">Sun</div>
+
+                    <!-- Sample schedule cells with shifts -->
+                    <div class="schedule-cell" data-time="6:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="7:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="8:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="9:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="9:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="9:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="9:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="9:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="9:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="9:00" data-day="sun"></div>
+
+                    <div class="schedule-cell has-shift" data-time="10:00" data-day="mon">
+                        <div class="shift-info">Sarah J.</div>
+                        <div class="shift-time">Senior Yoga</div>
+                    </div>
+                    <div class="schedule-cell" data-time="10:00" data-day="tue"></div>
+                    <div class="schedule-cell has-shift" data-time="10:00" data-day="wed">
+                        <div class="shift-info">Sarah J.</div>
+                        <div class="shift-time">Senior Yoga</div>
+                    </div>
+                    <div class="schedule-cell" data-time="10:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="10:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="10:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="10:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="11:00" data-day="mon"></div>
+                    <div class="schedule-cell has-shift" data-time="11:00" data-day="tue">
+                        <div class="shift-info">Mike D.</div>
+                        <div class="shift-time">Water Aerobics</div>
+                    </div>
+                    <div class="schedule-cell" data-time="11:00" data-day="wed"></div>
+                    <div class="schedule-cell has-shift" data-time="11:00" data-day="thu">
+                        <div class="shift-info">Mike D.</div>
+                        <div class="shift-time">Water Aerobics</div>
+                    </div>
+                    <div class="schedule-cell" data-time="11:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="11:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="11:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="12:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="12:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="12:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="12:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="12:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="12:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="12:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="1:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="1:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="1:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="1:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="1:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="1:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="1:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="2:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="2:00" data-day="tue"></div>
+                    <div class="schedule-cell has-shift" data-time="2:00" data-day="wed">
+                        <div class="shift-info">Lisa C.</div>
+                        <div class="shift-time">Chair Yoga</div>
+                    </div>
+                    <div class="schedule-cell" data-time="2:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="2:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="2:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="2:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="3:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="3:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="3:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="3:00" data-day="thu"></div>
+                    <div class="schedule-cell has-shift" data-time="3:00" data-day="fri">
+                        <div class="shift-info">Anna S.</div>
+                        <div class="shift-time">Stretching</div>
+                    </div>
+                    <div class="schedule-cell" data-time="3:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="3:00" data-day="sun"></div>
+
+                    <!-- Continue with remaining time slots... -->
+                    <div class="schedule-cell" data-time="4:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="4:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="4:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="4:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="4:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="4:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="4:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="5:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="5:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="5:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="5:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="5:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="5:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="5:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="6:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="6:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="7:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="7:00" data-day="sun"></div>
+
+                    <div class="schedule-cell" data-time="8:00" data-day="mon"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="tue"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="wed"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="thu"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="fri"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="sat"></div>
+                    <div class="schedule-cell" data-time="8:00" data-day="sun"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Employee selection
+        document.querySelectorAll('.employee-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.employee-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Schedule cell click handlers
+        document.querySelectorAll('.schedule-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                if (!this.classList.contains('has-shift')) {
+                    addShift();
+                }
+            });
+        });
+
+        // Quick action functions
+        function addShift() {
+            alert('Add Shift feature - In a real application, this would open a form to add a new shift.');
+        }
+
+        function exportSchedule() {
+            alert('Schedule exported successfully!');
+        }
+
+        function sendReminders() {
+            alert('Reminders sent to all staff!');
+        }
+
+        function previousWeek() {
+            alert('Previous week navigation');
+        }
+
+        function nextWeek() {
+            alert('Next week navigation');
+        }
+    </script>
+</body>
+</html>

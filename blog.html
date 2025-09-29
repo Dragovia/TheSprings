@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health & Wellness Blog - Country Club Gym</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .nav-menu a.active {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .blog-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 3rem;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-widget h3 {
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-post {
+            background: linear-gradient(135deg, #2c5aa0, #1e3d72);
+            color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+        
+        .featured-post .post-date {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-post .post-title {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-post .post-excerpt {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .read-more {
+            background: #ff6b35;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 25px;
+            display: inline-block;
+            transition: background 0.3s ease;
+        }
+        
+        .read-more:hover {
+            background: #e55a2b;
+        }
+        
+        .blog-post {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .blog-post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .post-date {
+            background: #2c5aa0;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+        }
+        
+        .post-category {
+            background: #f0f8ff;
+            color: #2c5aa0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+        }
+        
+        .post-title {
+            font-size: 1.8rem;
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .post-excerpt {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .post-content {
+            margin-bottom: 1.5rem;
+        }
+        
+        .post-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .post-content h3 {
+            color: #2c5aa0;
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        .post-content ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .post-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #2c5aa0;
+        }
+        
+        .category-list {
+            list-style: none;
+        }
+        
+        .category-list li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .category-list a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .category-list a:hover {
+            color: #2c5aa0;
+        }
+        
+        .recent-posts {
+            list-style: none;
+        }
+        
+        .recent-posts li {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .recent-posts li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .recent-posts a {
+            color: #2c5aa0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .recent-posts a:hover {
+            text-decoration: underline;
+        }
+        
+        .recent-posts .post-date {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+        
+        .newsletter-signup {
+            background: linear-gradient(135deg, #ff6b35, #e55a2b);
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter-signup h3 {
+            color: white;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .newsletter-form input {
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background: white;
+            color: #ff6b35;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: #f0f0f0;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .blog-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-post .post-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🏊‍♀️ Employee Portal</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="scheduling.html">Scheduling</a></li>
+                    <li><a href="blog.html" class="active">Content</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>📝 Health & Wellness Blog</h1>
+        <p>Expert advice, member success stories, and tips for healthy aging from our community of wellness professionals.</p>
+    </section>
+
+    <div class="container">
+        <div class="blog-layout">
+            <div class="main-content">
+                <!-- Featured Post -->
+                <article class="featured-post">
+                    <div class="post-date">December 15, 2024</div>
+                    <h2 class="post-title">The Complete Guide to Senior Fitness: Staying Active at Any Age</h2>
+                    <p class="post-excerpt">Discover the essential exercises, safety tips, and lifestyle changes that can help seniors maintain strength, flexibility, and independence well into their golden years.</p>
+                    <a href="#" class="read-more">Read Full Article</a>
+                </article>
+
+                <!-- Regular Blog Posts -->
+                <article class="blog-post">
+                    <div class="post-meta">
+                        <span class="post-date">December 12, 2024</span>
+                        <span class="post-category">Exercise</span>
+                    </div>
+                    <h2 class="post-title">Chair Yoga: Perfect for Seniors with Limited Mobility</h2>
+                    <div class="post-content">
+                        <p>Chair yoga is an excellent way for seniors to stay active, even if they have mobility challenges. This gentle form of exercise can be done while seated and offers numerous health benefits.</p>
+                        
+                        <h3>Benefits of Chair Yoga:</h3>
+                        <ul>
+                            <li>Improves flexibility and range of motion</li>
+                            <li>Reduces stress and anxiety</li>
+                            <li>Enhances balance and coordination</li>
+                            <li>Strengthens core muscles</li>
+                            <li>Promotes better sleep</li>
+                        </ul>
+                        
+                        <p>Our certified instructors guide participants through gentle poses that can be adapted to individual needs and abilities. No prior yoga experience is necessary!</p>
+                    </div>
+                    <a href="#" class="read-more">Read More</a>
+                </article>
+
+                <article class="blog-post">
+                    <div class="post-meta">
+                        <span class="post-date">December 10, 2024</span>
+                        <span class="post-category">Nutrition</span>
+                    </div>
+                    <h2 class="post-title">Nutrition Tips for Active Seniors: Fueling Your Fitness Journey</h2>
+                    <div class="post-content">
+                        <p>Proper nutrition is crucial for seniors who want to stay active and healthy. As we age, our nutritional needs change, and it's important to fuel our bodies with the right nutrients.</p>
+                        
+                        <h3>Key Nutritional Considerations:</h3>
+                        <ul>
+                            <li>Increase protein intake to maintain muscle mass</li>
+                            <li>Focus on calcium and vitamin D for bone health</li>
+                            <li>Stay hydrated throughout the day</li>
+                            <li>Include plenty of fiber for digestive health</li>
+                            <li>Limit processed foods and added sugars</li>
+                        </ul>
+                        
+                        <p>Remember to consult with your healthcare provider before making significant dietary changes, especially if you have chronic health conditions.</p>
+                    </div>
+                    <a href="#" class="read-more">Read More</a>
+                </article>
+
+                <article class="blog-post">
+                    <div class="post-meta">
+                        <span class="post-date">December 8, 2024</span>
+                        <span class="post-category">Success Story</span>
+                    </div>
+                    <h2 class="post-title">Member Spotlight: Eleanor's Journey to Better Health at 72</h2>
+                    <div class="post-content">
+                        <p>Meet Eleanor Johnson, one of our most dedicated members who joined our gym at age 72 and has transformed her health and lifestyle in just one year.</p>
+                        
+                        <h3>Eleanor's Story:</h3>
+                        <p>"When I first joined the gym, I was struggling with high blood pressure and felt tired all the time. I was skeptical about starting an exercise routine at my age, but the staff made me feel so welcome and safe."</p>
+                        
+                        <p>Through regular participation in our senior yoga and water aerobics classes, Eleanor has seen remarkable improvements in her health, energy levels, and overall quality of life.</p>
+                    </div>
+                    <a href="#" class="read-more">Read More</a>
+                </article>
+
+                <article class="blog-post">
+                    <div class="post-meta">
+                        <span class="post-date">December 5, 2024</span>
+                        <span class="post-category">Safety</span>
+                    </div>
+                    <h2 class="post-title">Exercise Safety for Seniors: What You Need to Know</h2>
+                    <div class="post-content">
+                        <p>Safety should always be the top priority when exercising, especially for seniors. Here are essential safety tips to keep in mind during your fitness journey.</p>
+                        
+                        <h3>Safety Guidelines:</h3>
+                        <ul>
+                            <li>Always warm up before exercising</li>
+                            <li>Listen to your body and stop if you feel pain</li>
+                            <li>Stay hydrated throughout your workout</li>
+                            <li>Use proper form and technique</li>
+                            <li>Consult your doctor before starting new exercises</li>
+                        </ul>
+                        
+                        <p>Our certified trainers are always available to provide guidance and ensure you're exercising safely and effectively.</p>
+                    </div>
+                    <a href="#" class="read-more">Read More</a>
+                </article>
+            </div>
+
+            <div class="sidebar">
+                <!-- Search Widget -->
+                <div class="sidebar-widget">
+                    <h3>🔍 Search Blog</h3>
+                    <input type="text" class="search-box" placeholder="Search articles...">
+                </div>
+
+                <!-- Categories Widget -->
+                <div class="sidebar-widget">
+                    <h3>📂 Categories</h3>
+                    <ul class="category-list">
+                        <li><a href="#">Exercise (12)</a></li>
+                        <li><a href="#">Nutrition (8)</a></li>
+                        <li><a href="#">Safety (6)</a></li>
+                        <li><a href="#">Success Stories (10)</a></li>
+                        <li><a href="#">Mental Health (5)</a></li>
+                        <li><a href="#">Chronic Conditions (7)</a></li>
+                        <li><a href="#">Community (9)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Recent Posts Widget -->
+                <div class="sidebar-widget">
+                    <h3>📰 Recent Posts</h3>
+                    <ul class="recent-posts">
+                        <li>
+                            <a href="#">The Complete Guide to Senior Fitness</a>
+                            <div class="post-date">Dec 15, 2024</div>
+                        </li>
+                        <li>
+                            <a href="#">Chair Yoga: Perfect for Seniors</a>
+                            <div class="post-date">Dec 12, 2024</div>
+                        </li>
+                        <li>
+                            <a href="#">Nutrition Tips for Active Seniors</a>
+                            <div class="post-date">Dec 10, 2024</div>
+                        </li>
+                        <li>
+                            <a href="#">Eleanor's Journey to Better Health</a>
+                            <div class="post-date">Dec 8, 2024</div>
+                        </li>
+                        <li>
+                            <a href="#">Exercise Safety for Seniors</a>
+                            <div class="post-date">Dec 5, 2024</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup Widget -->
+                <div class="sidebar-widget newsletter-signup">
+                    <h3>📧 Stay Updated</h3>
+                    <p>Get the latest health tips and gym news delivered to your inbox!</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+
+                <!-- Popular Tags Widget -->
+                <div class="sidebar-widget">
+                    <h3>🏷️ Popular Tags</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <span style="background: #f0f8ff; color: #2c5aa0; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Yoga</span>
+                        <span style="background: #f0f8ff; color: #2c5aa0; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Water Aerobics</span>
+                        <span style="background: #f0f8ff; color: #2c5aa0; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Balance</span>
+                        <span style="background: #f0f8ff; color: #2c5aa0; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Flexibility</span>
+                        <span style="background: #f0f8ff; color: #2c5aa0; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Strength</span>
+                        <span style="background: #f0f8ff; color: #2c5aa0; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Wellness</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        document.querySelector('.search-box').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const posts = document.querySelectorAll('.blog-post');
+            
+            posts.forEach(post => {
+                const title = post.querySelector('.post-title').textContent.toLowerCase();
+                const content = post.querySelector('.post-content').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    post.style.display = 'block';
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            if (email) {
+                alert('Thank you for subscribing! You will receive our latest updates soon.');
+                this.querySelector('input[type="email"]').value = '';
+            }
+        });
+
+        // Category filtering
+        document.querySelectorAll('.category-list a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.textContent.split(' (')[0].toLowerCase();
+                
+                // Highlight active category
+                document.querySelectorAll('.category-list a').forEach(l => l.style.color = '#666');
+                this.style.color = '#2c5aa0';
+                
+                // Filter posts (simplified for demo)
+                console.log('Filtering by category:', category);
+            });
+        });
+    </script>
+</body>
+</html>

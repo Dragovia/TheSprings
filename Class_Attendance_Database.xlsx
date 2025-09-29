@@ -1,0 +1,18 @@
+Date,Class Name,Instructor,Start Time,End Time,Capacity,Attendees,Member IDs,Waitlist,Revenue,Notes
+2024-12-15,Senior Yoga,Sarah Johnson,10:00,11:00,15,12,"M001,M003,M007,M009,M011,M017",3,$120,Full class
+2024-12-15,Water Aerobics,Mike Davis,11:00,12:00,20,18,"M002,M005,M013,M020",2,$180,Popular class
+2024-12-15,Chair Yoga,Lisa Chen,14:00,15:00,12,10,"M003,M011,M019",1,$100,Good attendance
+2024-12-15,Weight Training,Tom Wilson,15:00,16:00,8,6,"M004,M010,M016",0,$90,Small group
+2024-12-14,Senior Yoga,Sarah Johnson,10:00,11:00,15,14,"M001,M003,M007,M009,M011,M017,M015",1,$140,Almost full
+2024-12-14,Swimming,Coach Brown,11:00,12:00,25,22,"M002,M008,M012,M018",0,$220,Excellent turnout
+2024-12-14,Tai Chi,Master Lee,14:00,15:00,15,13,"M007,M015",2,$130,Steady group
+2024-12-14,Stretching,Anna Smith,15:00,16:00,10,8,"M006,M014",0,$80,Good for beginners
+2024-12-13,Senior Yoga,Sarah Johnson,10:00,11:00,15,11,"M001,M003,M007,M009,M011",4,$110,Some cancellations
+2024-12-13,Water Aerobics,Mike Davis,11:00,12:00,20,16,"M002,M005,M013,M020",2,$160,Regular group
+2024-12-13,Chair Yoga,Lisa Chen,14:00,15:00,12,9,"M003,M011,M019",1,$90,Steady attendance
+2024-12-13,Weight Training,Tom Wilson,15:00,16:00,8,7,"M004,M010,M016",0,$105,Full class
+2024-12-12,Senior Yoga,Sarah Johnson,10:00,11:00,15,13,"M001,M003,M007,M009,M011,M017",2,$130,Good turnout
+2024-12-12,Swimming,Coach Brown,11:00,12:00,25,20,"M002,M008,M012,M018",1,$200,Popular time
+2024-12-12,Tai Chi,Master Lee,14:00,15:00,15,12,"M007,M015",3,$120,Consistent group
+2024-12-12,Stretching,Anna Smith,15:00,16:00,10,6,"M006,M014",2,$60,Smaller group
+
